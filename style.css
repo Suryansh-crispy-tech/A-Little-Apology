@@ -14,6 +14,9 @@
 
 * { box-sizing: border-box; }
 
+/* Keep the browser's hidden attribute authoritative, even if display styles change. */
+[hidden] { display: none !important; }
+
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -31,8 +34,10 @@ button { font: inherit; }
   position: relative;
   display: grid;
   min-height: 100vh;
+  min-height: 100svh;
   place-items: center;
-  overflow: hidden;
+  /* Let a longer letter grow the page instead of clipping it, especially on phones. */
+  overflow-x: clip;
   padding: 48px 22px;
 }
 
@@ -164,7 +169,6 @@ footer {
 .sprig-top { top: 8%; left: max(7%, calc(50% - 420px)); transform: rotate(-24deg); font-size: 70px; }
 .sprig-bottom { right: max(8%, calc(50% - 420px)); bottom: 8%; transform: rotate(12deg); font-size: 36px; }
 
-.is-hidden { display: none; }
 .fade-in { animation: note-arrive 500ms ease-out both; }
 
 @keyframes note-arrive {
