@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e5">
+  <meta name="description" content="A little note, written with care.">
+  <title>A little note for you</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <div class="sprig sprig-top" aria-hidden="true">❧</div>
+    <div class="sprig sprig-bottom" aria-hidden="true">✿</div>
+
+    <section class="note-card" aria-live="polite">
+      <div class="card-rule" aria-hidden="true"><span>✿</span></div>
+
+      <section class="welcome" id="welcome-panel" aria-labelledby="welcome-title">
+        <p class="eyebrow">A small note</p>
+        <h1 id="welcome-title">Hey, you!</h1>
+        <p class="subtitle">Just a little thing I wanted to say...</p>
+        <button class="open-button" id="open-note" type="button" aria-controls="letter-panel">
+          Open this <span aria-hidden="true">♡</span>
+        </button>
+      </section>
+
+      <article class="letter is-hidden" id="letter-panel" aria-labelledby="letter-title" hidden>
+        <p class="eyebrow">A note for you</p>
+        <h2 id="letter-title">I'm sorry <span aria-hidden="true">♡</span></h2>
+        <div class="letter-copy">
+          <p>About that 'butki bolu fir?' thing...</p>
+          <p>I don't know if it sounded bad or if you felt a little offended, but just in case, I'm sorry.</p>
+          <p>I genuinely didn't mean to make you feel bad. It was just something I said casually.</p>
+          <p>Anyway, just wanted to make sure we're good. :)</p>
+          <p>That's all. Take care!</p>
+        </div>
+        <button class="back-button" id="back-button" type="button" aria-controls="welcome-panel">
+          Back to the beginning
+        </button>
+      </article>
+
+      <footer>Made with a little thought ♡</footer>
+    </section>
+  </main>
+</body>
+</html>
