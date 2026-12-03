@@ -13,8 +13,6 @@
 }
 
 * { box-sizing: border-box; }
-
-/* Keep the browser's hidden attribute authoritative, even if display styles change. */
 [hidden] { display: none !important; }
 
 body {
@@ -36,7 +34,6 @@ button { font: inherit; }
   min-height: 100vh;
   min-height: 100svh;
   place-items: center;
-  /* Let a longer letter grow the page instead of clipping it, especially on phones. */
   overflow-x: clip;
   padding: 48px 22px;
 }
@@ -73,7 +70,7 @@ button { font: inherit; }
   align-items: center;
   gap: 12px;
   width: 100%;
-  margin: 0 auto 34px;
+  margin: 0 auto 30px;
   color: var(--olive);
   font-size: 15px;
 }
@@ -82,7 +79,57 @@ button { font: inherit; }
 .card-rule::after { height: 1px; flex: 1; background: var(--line); content: ''; }
 
 .welcome, .letter, footer { position: relative; z-index: 1; }
-.welcome { padding: 14px 0 27px; }
+.welcome { padding: 0 0 23px; transition: opacity 380ms ease, transform 380ms ease; }
+.welcome.opening { opacity: 0; transform: translateY(-12px) scale(0.98); pointer-events: none; }
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 105px;
+  margin: 0 auto 23px;
+  overflow: hidden;
+  border: 1px solid rgba(104, 116, 78, 0.35);
+  background: linear-gradient(145deg, #f3efdf, #e8e4d2);
+  box-shadow: 0 5px 14px rgba(68, 66, 45, 0.08);
+}
+
+.envelope::before,
+.envelope::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.envelope::before {
+  background: linear-gradient(145deg, transparent 49.5%, rgba(104, 116, 78, 0.3) 50%, transparent 50.7%),
+    linear-gradient(215deg, transparent 49.5%, rgba(104, 116, 78, 0.3) 50%, transparent 50.7%);
+}
+
+.envelope::after {
+  height: 74%;
+  border-bottom: 1px solid rgba(104, 116, 78, 0.3);
+  background: linear-gradient(to bottom right, transparent 49.5%, rgba(104, 116, 78, 0.22) 50%, transparent 50.7%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.envelope-seal {
+  position: absolute;
+  z-index: 1;
+  top: 44%;
+  left: 50%;
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(79, 91, 57, 0.45);
+  border-radius: 50%;
+  color: #fffaf0;
+  background: var(--olive);
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
 .eyebrow {
   margin: 0 0 13px;
   color: var(--olive);
@@ -99,12 +146,13 @@ h1, h2 {
   font-weight: 500;
   letter-spacing: -0.035em;
 }
+
 h1 { font-size: clamp(44px, 9vw, 62px); line-height: 1.12; }
 h2 { font-size: clamp(38px, 8vw, 50px); line-height: 1.18; }
 h2 span { color: var(--olive); font-size: 0.72em; }
 
 .subtitle {
-  margin: 16px 0 30px;
+  margin: 16px 0 25px;
   color: var(--muted);
   font-family: 'Playfair Display', Georgia, serif;
   font-size: clamp(16px, 3.8vw, 19px);
@@ -124,14 +172,15 @@ h2 span { color: var(--olive); font-size: 0.72em; }
 }
 .open-button:hover { transform: translateY(-2px); background: var(--olive-dark); box-shadow: 0 7px 15px rgba(79, 91, 57, 0.19); }
 .open-button:active { transform: translateY(0); }
-.open-button:focus-visible, .back-button:focus-visible { outline: 3px solid #aeb68f; outline-offset: 4px; }
+.open-button:focus-visible { outline: 3px solid #aeb68f; outline-offset: 4px; }
+.open-button:disabled { cursor: default; }
 .open-button span { margin-left: 4px; font-size: 17px; }
 
 .letter { padding: 3px 0 24px; }
 .letter .eyebrow { margin-bottom: 10px; }
 .letter-copy {
   max-width: 400px;
-  margin: 21px auto 23px;
+  margin: 21px auto 0;
   color: #555647;
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 17px;
@@ -140,17 +189,7 @@ h2 span { color: var(--olive); font-size: 0.72em; }
 }
 .letter-copy p { margin: 0 0 12px; }
 .letter-copy p:last-child { margin-bottom: 0; }
-.back-button {
-  padding: 7px 4px;
-  border: 0;
-  border-bottom: 1px solid #a5aa91;
-  color: var(--olive-dark);
-  background: transparent;
-  cursor: pointer;
-  font-size: 12px;
-  transition: color 160ms ease, border-color 160ms ease;
-}
-.back-button:hover { color: var(--ink); border-color: var(--ink); }
+.letter.fade-in { animation: note-arrive 500ms ease-out both; }
 
 footer {
   margin-top: 21px;
@@ -169,8 +208,6 @@ footer {
 .sprig-top { top: 8%; left: max(7%, calc(50% - 420px)); transform: rotate(-24deg); font-size: 70px; }
 .sprig-bottom { right: max(8%, calc(50% - 420px)); bottom: 8%; transform: rotate(12deg); font-size: 36px; }
 
-.fade-in { animation: note-arrive 500ms ease-out both; }
-
 @keyframes note-arrive {
   from { opacity: 0; transform: translateY(9px); }
   to { opacity: 1; transform: translateY(0); }
@@ -183,8 +220,8 @@ footer {
 @media (max-width: 480px) {
   .page-shell { padding: 24px 16px; }
   .note-card { min-height: 390px; padding: 34px 25px 22px; }
-  .card-rule { margin-bottom: 28px; }
-  .welcome { padding: 17px 0 24px; }
+  .card-rule { margin-bottom: 24px; }
+  .envelope { height: 88px; margin-bottom: 20px; }
   .letter-copy { font-size: 16px; line-height: 1.7; }
   .sprig-top { top: 4%; left: 3%; font-size: 49px; }
   .sprig-bottom { right: 4%; bottom: 4%; font-size: 28px; }
