@@ -149,27 +149,8 @@ button:hover {
         <h2>I'm sorry ♡</h2>
 
         <p>
-            About that "butki bolu fir?" thing...
+            Yaar Yashika, sorry photo nahi ho paayi 🥲 I genuinely wanted to, lekin lunch ki wajah se hum log late ho gaye aur phir alag ho gaye. Warna pakka karwa leta! 📸😭
         </p>
-
-        <p>
-            I don't know if it sounded bad or if you
-            felt a little offended, but just in case,
-            I'm sorry.
-        </p>
-
-        <p>
-            I genuinely didn't mean to make you feel
-            bad. It was just something I said casually.
-        </p>
-
-        <p>
-            Anyway, just wanted to make sure we're good. :)
-        </p>
-
-        <div class="closing">
-            That's all. Take care!
-        </div>
 
     </div>
 
